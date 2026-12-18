@@ -163,7 +163,7 @@ export const PRODUCTS: Product[] = [
     sku: 'KP-SAF-05G',
     name: 'Premium Kashmiri Saffron — 5 Grams',
     shortName: 'Kashmiri Saffron · 5g',
-    subtitle: 'House Reserve Crystal Decanter · Connoisseur Edition',
+    subtitle: 'Family & Connoisseur Reserve · Pure Crimson Stigmas',
     category: 'Pure Saffron',
     weight: '5 Grams',
     weightGrams: 5,
@@ -174,14 +174,14 @@ export const PRODUCTS: Product[] = [
     featured: true,
     bestSeller: true,
     description:
-      'Presented in a tall architectural faceted crystal decanter crowned with a sculpted antique gold stopper and burgundy wax seal crest—reserved for culinary connoisseurs and cherished family pantries.',
+      'Our generous 5-gram reserve jar filled with hand-selected deep crimson Kashmiri saffron threads in a clear airtight glass jar with a brushed antique gold cap—ideal for families, festive hosting, and year-round kitchens.',
     storyNote:
-      'A collector-grade presentation honoring the rare abundance of Kashmir’s autumn bloom.',
+      'A full-season Kashmiri saffron reserve sealed in clear glass to preserve its rich natural aroma and vivid golden colour.',
     images: [
       {
-        src: MEDIA_ASSETS.product5g,
-        alt: 'KONG POSH 5 Grams faceted crystal saffron decanter with sculpted gold stopper and burgundy wax seal',
-        caption: '5g Architectural Reserve Decanter',
+        src: MEDIA_ASSETS.product2g,
+        alt: 'KONG POSH Premium Kashmiri Saffron 5 Grams clear glass jar with brushed antique gold cap',
+        caption: '5g Clear Glass Reserve Jar',
       },
       {
         src: MEDIA_ASSETS.saffronMacro,
@@ -196,14 +196,14 @@ export const PRODUCTS: Product[] = [
     ],
     details: {
       origin: 'Pampore, Kashmir Valley, Jammu & Kashmir',
-      vessel: 'Faceted cut-glass reserve decanter with antique gold stopper & burgundy crest seal',
+      vessel: 'Thick-walled clear glass jar with brushed antique gold cap & satin burgundy ribbon',
       aromaAndInfusion: 'Intense honeyed-hay & violet blossom notes with luminous saffron hue',
-      storage: 'Store upright in a cool dark place away from heat or steam',
+      storage: 'Store sealed in a cool dark place away from heat, steam, and direct sunlight',
     },
     highlights: [
-      'Generous 5-gram connoisseur quantity',
-      'Heirloom cut-crystal decanter presentation',
-      'Embossed burgundy crest wax seal detail',
+      'Generous 5-gram full-season quantity',
+      'Airtight clear glass jar with gold cap',
+      'Best value per gram for regular use',
       'Direct priority handling via Kashmir concierge',
     ],
   },
