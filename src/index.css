@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #581D2B;
+  --color-burgundy-deep: #3E121D;
+  --color-burgundy-soft: #6F293A;
+  --color-gold: #C99A35;
+  --color-gold-light: #DFB963;
+  --color-gold-muted: #A97E24;
+  --color-ivory: #F8F3E9;
+  --color-ivory-warm: #F1E9DA;
+  --color-ivory-deep: #E5D9C3;
+  --color-forest: #263D32;
+  --color-forest-deep: #1B2C24;
+  --color-charcoal: #29251F;
+  --color-charcoal-soft: #544D44;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F3E9;
+    color: #29251F;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F8F3E9;
+    color: #29251F;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: #581D2B;
+    color: #F8F3E9;
+  }
+}
+
+/* Custom subtle heritage scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1E9DA;
+}
+::-webkit-scrollbar-thumb {
+  background: #C99A35;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #581D2B;
+}
+
+/* Subtle luxury lattice texture utility */
+.kashmiri-lattice {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(201, 154, 53, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.kashmiri-arch-border {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}

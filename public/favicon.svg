@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#581D2B" />
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#C99A35" stroke-opacity="0.55" stroke-width="1.2" />
+  <!-- Chinar-inspired geometric backdrop rays -->
+  <path
+    d="M32 10L34.4 20.5L43 14.5L38 24.5L49 24L39.5 30.5L45 38L34.5 35.5L32 45L29.5 35.5L19 38L24.5 30.5L15 24L26 24.5L21 14.5L29.6 20.5L32 10Z"
+    stroke="#C99A35"
+    stroke-opacity="0.32"
+    stroke-width="1.1"
+    stroke-linejoin="round"
+  />
+  <!-- Saffron Crocus Chalice -->
+  <path
+    d="M32 50C32 50 18 40 18 26.5C18 20.5 22.5 16 26.5 16C29.3 16 31.1 18.2 32 20.5C32.9 18.2 34.7 16 37.5 16C41.5 16 46 20.5 46 26.5C46 40 32 50 32 50Z"
+    stroke="#F8F3E9"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 47C32 47 23.5 37.5 23.5 27.5C23.5 23 26.2 19.5 29 19.5C30.8 19.5 31.6 21 32 22.5C32.4 21 33.2 19.5 35 19.5C37.8 19.5 40.5 23 40.5 27.5C40.5 37.5 32 47 32 47Z"
+    stroke="#C99A35"
+    stroke-width="1.2"
+    stroke-opacity="0.7"
+  />
+  <!-- Three Crimson-Gold Stigmas -->
+  <path d="M32 41V16" stroke="#C99A35" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M32 37C29 31 26.5 24 24.5 14" stroke="#C99A35" stroke-width="1.7" stroke-linecap="round" />
+  <path d="M32 37C35 31 37.5 24 39.5 14" stroke="#C99A35" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="32" cy="14" r="1.8" fill="#C99A35" />
+  <circle cx="24.2" cy="13.5" r="1.6" fill="#C99A35" />
+  <circle cx="39.8" cy="13.5" r="1.6" fill="#C99A35" />
+</svg>
