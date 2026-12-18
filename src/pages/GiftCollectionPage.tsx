@@ -102,7 +102,9 @@ export const GiftCollectionPage: React.FC = () => {
             <div className="mx-auto mt-7 max-w-2xl space-y-4">
               <DualWhatsAppButtons
                 message={conciergeMessage}
-                labelPrefix="WhatsApp"
+                labelPrefix="Chat on WhatsApp"
+                modalTitle="Gift Concierge on WhatsApp"
+                emailHref={conciergeEmail.href}
                 variant="gold"
               />
               <div className="flex flex-wrap justify-center gap-3">

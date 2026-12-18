@@ -277,10 +277,13 @@ export const ProductDetailPage: React.FC = () => {
 
                 {/* Primary & Secondary Ordering Methods */}
                 <div className="mt-6 space-y-3">
-                  <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#544D44]">
-                    Order on WhatsApp · {formatPrice(subtotal)}
-                  </p>
-                  <DualWhatsAppButtons message={whatsappMessage} labelPrefix="WhatsApp" />
+                  <DualWhatsAppButtons
+                    message={whatsappMessage}
+                    labelPrefix={`Order on WhatsApp · ${formatPrice(subtotal)}`}
+                    modalTitle={`Order ${product.shortName}`}
+                    modalSubtitle={`${quantity} × ${product.weight} · ${formatPrice(subtotal)}`}
+                    emailHref={emailOrder.href}
+                  />
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <button

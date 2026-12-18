@@ -248,8 +248,10 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             <div className="mt-6 space-y-3">
               <DualWhatsAppButtons
                 message={`Hello ${BUSINESS_CONFIG.brandName}, following up on my website enquiry reference ${receipt.id} for ${receipt.product} (${receipt.quantity}).`}
-                labelPrefix="WhatsApp"
+                labelPrefix="Continue on WhatsApp"
+                modalTitle="Continue on WhatsApp"
                 variant="compact"
+                layout="row"
               />
               <div className="flex flex-wrap gap-2.5">
                 <a
@@ -463,8 +465,10 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
               <div className="mt-3 space-y-2.5">
                 <DualWhatsAppButtons
                   message={fallbackWhatsAppMessage}
-                  labelPrefix="WhatsApp"
+                  labelPrefix="Send via WhatsApp Instead"
+                  modalTitle="Send Enquiry on WhatsApp"
                   variant="compact"
+                  layout="row"
                 />
                 <div className="flex flex-wrap gap-2">
                   <a

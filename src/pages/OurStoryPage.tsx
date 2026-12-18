@@ -154,7 +154,8 @@ export const OurStoryPage: React.FC = () => {
             </Link>
             <DualWhatsAppButtons
               message={whatsappMessage}
-              labelPrefix="WhatsApp"
+              labelPrefix="Speak With Us on WhatsApp"
+              modalTitle="Chat on WhatsApp"
               layout="row"
             />
           </div>

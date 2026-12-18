@@ -163,7 +163,9 @@ export const LuxuryGiftShowcase: React.FC<{ expanded?: boolean }> = ({ expanded 
               <div className="mt-7 space-y-3">
                 <DualWhatsAppButtons
                   message={giftMessage}
-                  labelPrefix="WhatsApp"
+                  labelPrefix="Order Gift on WhatsApp"
+                  modalTitle={`Gift Enquiry · ${activeOccasion.title}`}
+                  emailHref={giftEmail.href}
                   variant="gold"
                 />
                 <div className="grid gap-3 sm:grid-cols-2">

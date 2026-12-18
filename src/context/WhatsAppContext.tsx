@@ -101,7 +101,7 @@ export const WhatsAppProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                       </span>
                       <div className="text-left">
                         <span className="block text-xs font-semibold tracking-wide text-[#F8F3E9]">
-                          Chat on WhatsApp · {line.shortTitle}
+                          WhatsApp · {line.shortTitle} ({line.display})
                         </span>
                         <span className="block text-[10.5px] text-[#DFB963]">
                           {line.label}

@@ -4,9 +4,9 @@ import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppSign } from './WhatsAppSign';
 import { ChinarWatermarkPattern } from './ChinarOrnament';
-import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
+import { BUSINESS_CONFIG } from '../config/business';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
-import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { buildGeneralWhatsAppMessage } from '../utils/whatsapp';
 
 export const Footer: React.FC = () => {
   const generalMessage = buildGeneralWhatsAppMessage();
@@ -173,19 +173,19 @@ export const Footer: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <WhatsAppSign className="mt-0.5 h-4 w-4 shrink-0 text-[#C99A35]" />
-                  <div className="space-y-1">
-                    {PHONE_LINES.map((line) => (
-                      <a
-                        key={line.rawDigits}
-                        href={buildWhatsAppUrl(generalMessage, line)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block transition hover:text-[#DFB963]"
-                      >
-                        WhatsApp · {line.shortTitle}
-                      </a>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openWhatsAppModal({
+                        title: 'Chat on WhatsApp',
+                        subtitle: 'Select either KONG POSH WhatsApp line.',
+                        message: generalMessage,
+                      })
+                    }
+                    className="text-left transition hover:text-[#DFB963]"
+                  >
+                    WhatsApp Direct Ordering
+                  </button>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C99A35]" />

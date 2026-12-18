@@ -4,10 +4,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Phone, ShoppingBag, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppSign } from './WhatsAppSign';
-import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
+import { BUSINESS_CONFIG } from '../config/business';
 import { useCart } from '../context/CartContext';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
-import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { buildGeneralWhatsAppMessage } from '../utils/whatsapp';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -239,22 +239,25 @@ export const Navbar: React.FC = () => {
                   </a>
                 </div>
 
-                <div className="space-y-2 pt-2">
-                  {PHONE_LINES.map((line) => (
-                    <a
-                      key={line.rawDigits}
-                      href={buildWhatsAppUrl(generalMessage, line)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#263D32] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F3E9]"
-                    >
-                      <WhatsAppSign className="h-3.5 w-3.5 text-[#25D366]" />
-                      WhatsApp · {line.shortTitle}
-                    </a>
-                  ))}
+                <div className="grid grid-cols-2 gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      openWhatsAppModal({
+                        title: 'Chat on WhatsApp',
+                        subtitle: 'Select either Kashmir order desk line below.',
+                        message: generalMessage,
+                      });
+                    }}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#263D32] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F3E9]"
+                  >
+                    <WhatsAppSign className="h-3.5 w-3.5 text-[#25D366]" />
+                    WhatsApp
+                  </button>
                   <Link
                     to="/our-saffron"
-                    className="flex w-full items-center justify-center rounded-full bg-[#C99A35] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#29251F]"
+                    className="inline-flex items-center justify-center rounded-full bg-[#C99A35] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#29251F]"
                   >
                     Order Now
                   </Link>

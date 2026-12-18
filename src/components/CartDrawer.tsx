@@ -201,12 +201,12 @@ export const CartDrawer: React.FC = () => {
                 </p>
 
                 <div className="space-y-2.5">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#544D44]">
-                    Order Selection on WhatsApp
-                  </p>
                   <DualWhatsAppButtons
                     message={cartMessage}
-                    labelPrefix="WhatsApp"
+                    labelPrefix="Order Selection on WhatsApp"
+                    modalTitle="Order Selection on WhatsApp"
+                    modalSubtitle={`Estimated Total: ${formatPrice(estimatedTotal)}`}
+                    emailHref={cartEmail.href}
                     layout="stack"
                   />
 

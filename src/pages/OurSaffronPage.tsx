@@ -198,7 +198,8 @@ export const OurSaffronPage: React.FC = () => {
             <div className="space-y-3">
               <DualWhatsAppButtons
                 message={generalMessage}
-                labelPrefix="WhatsApp"
+                labelPrefix="Order on WhatsApp"
+                modalTitle="Order on WhatsApp"
                 variant="gold"
               />
               <div className="flex flex-wrap gap-2.5">
