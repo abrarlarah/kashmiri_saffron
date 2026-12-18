@@ -1,7 +1,7 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
 import { PHONE_LINES } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppSign } from './WhatsAppSign';
 
 interface DualWhatsAppButtonsProps {
   message: string;
@@ -13,7 +13,7 @@ interface DualWhatsAppButtonsProps {
 
 export const DualWhatsAppButtons: React.FC<DualWhatsAppButtonsProps> = ({
   message,
-  labelPrefix = 'WhatsApp',
+  labelPrefix = 'Order on WhatsApp',
   variant = 'forest',
   layout = 'grid',
   className = '',
@@ -34,7 +34,7 @@ export const DualWhatsAppButtons: React.FC<DualWhatsAppButtonsProps> = ({
           ? 'bg-[#263D32] text-[#F8F3E9] hover:bg-[#581D2B] font-medium'
           : 'bg-[#263D32] text-[#F8F3E9] shadow-sm hover:bg-[#581D2B] font-medium';
 
-  const iconColor = variant === 'gold' ? 'text-[#29251F]' : 'text-[#DFB963]';
+  const iconColor = variant === 'gold' ? 'text-[#29251F]' : 'text-[#25D366]';
 
   return (
     <div className={`${containerClasses} ${className}`}>
@@ -44,13 +44,15 @@ export const DualWhatsAppButtons: React.FC<DualWhatsAppButtonsProps> = ({
           href={buildWhatsAppUrl(message, line)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-2 rounded-full px-5 ${
+          aria-label={`${labelPrefix} (${line.shortTitle} · ${line.display})`}
+          title={`${labelPrefix} · ${line.label}`}
+          className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 ${
             variant === 'compact' ? 'py-2.5 text-[11px]' : 'py-3.5 text-xs'
           } uppercase tracking-[0.14em] transition duration-300 ${buttonTheme}`}
         >
-          <MessageCircle className={`h-4 w-4 shrink-0 ${iconColor}`} />
+          <WhatsAppSign className={`h-4 w-4 shrink-0 ${iconColor}`} />
           <span>
-            {labelPrefix} · {line.display}
+            {labelPrefix} · {line.shortTitle}
           </span>
         </a>
       ))}

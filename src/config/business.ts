@@ -1,4 +1,5 @@
 export interface PhoneContact {
+  shortTitle: string;
   label: string;
   display: string;
   rawDigits: string;
@@ -18,6 +19,7 @@ export const BUSINESS_CONFIG = {
   },
   phones: {
     primary: {
+      shortTitle: 'Line 1',
       label: 'Primary Order & WhatsApp Desk',
       display: '+91 78894 00477',
       rawDigits: '7889400477',
@@ -25,6 +27,7 @@ export const BUSINESS_CONFIG = {
       whatsappDigits: '917889400477',
     } satisfies PhoneContact,
     secondary: {
+      shortTitle: 'Line 2',
       label: 'Concierge & Gifting Enquiries',
       display: '+91 70066 02895',
       rawDigits: '7006602895',

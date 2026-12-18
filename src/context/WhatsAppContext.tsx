@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Mail, MessageCircle, X } from 'lucide-react';
+import { Mail, X } from 'lucide-react';
 import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppSign } from '../components/WhatsAppSign';
 
 interface WhatsAppPromptOptions {
   title: string;
@@ -96,11 +97,11 @@ export const WhatsAppProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                   >
                     <div className="flex items-center gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C99A35] text-[#29251F]">
-                        <MessageCircle className="h-4 w-4" />
+                        <WhatsAppSign className="h-4 w-4" />
                       </span>
                       <div className="text-left">
                         <span className="block text-xs font-semibold tracking-wide text-[#F8F3E9]">
-                          Chat on WhatsApp · {line.display}
+                          Chat on WhatsApp · {line.shortTitle}
                         </span>
                         <span className="block text-[10.5px] text-[#DFB963]">
                           {line.label}

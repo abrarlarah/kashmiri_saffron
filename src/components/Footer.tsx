@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { WhatsAppSign } from './WhatsAppSign';
 import { ChinarWatermarkPattern } from './ChinarOrnament';
 import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
@@ -63,7 +64,7 @@ export const Footer: React.FC = () => {
                 aria-label="KONG POSH on WhatsApp"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C99A35]/35 text-[#F8F3E9] transition hover:border-[#DFB963] hover:bg-[#263D32]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppSign className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -171,7 +172,7 @@ export const Footer: React.FC = () => {
                   </div>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#C99A35]" />
+                  <WhatsAppSign className="mt-0.5 h-4 w-4 shrink-0 text-[#C99A35]" />
                   <div className="space-y-1">
                     {PHONE_LINES.map((line) => (
                       <a
@@ -181,7 +182,7 @@ export const Footer: React.FC = () => {
                         rel="noopener noreferrer"
                         className="block transition hover:text-[#DFB963]"
                       >
-                        WhatsApp · {line.display}
+                        WhatsApp · {line.shortTitle}
                       </a>
                     ))}
                   </div>

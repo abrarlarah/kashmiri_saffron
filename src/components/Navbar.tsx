@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, MessageCircle, Phone, ShoppingBag, X } from 'lucide-react';
+import { Menu, Phone, ShoppingBag, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { WhatsAppSign } from './WhatsAppSign';
 import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
 import { useCart } from '../context/CartContext';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
@@ -135,7 +136,7 @@ export const Navbar: React.FC = () => {
                   : 'border-[#DFB963]/45 bg-[#263D32]/60 text-[#DFB963] hover:bg-[#263D32] hover:text-[#F8F3E9]'
               }`}
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppSign className="h-4 w-4" />
             </button>
 
             {/* Order Now CTA */}
@@ -247,8 +248,8 @@ export const Navbar: React.FC = () => {
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-[#263D32] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F3E9]"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#DFB963]" />
-                      WhatsApp · {line.display}
+                      <WhatsAppSign className="h-3.5 w-3.5 text-[#25D366]" />
+                      WhatsApp · {line.shortTitle}
                     </a>
                   ))}
                   <Link

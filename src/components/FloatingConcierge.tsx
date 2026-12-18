@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { PHONE_LINES } from '../config/business';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+import { WhatsAppSign } from './WhatsAppSign';
 
 export const WhatsAppIcon: React.FC<{ className?: string }> = ({
   className = 'w-5 h-5',
-}) => <MessageCircle className={className} aria-hidden="true" />;
+}) => <WhatsAppSign className={className} />;
 
 export const FloatingConcierge: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -50,11 +51,12 @@ export const FloatingConcierge: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
+                  aria-label={`Chat on WhatsApp ${line.shortTitle} (${line.display})`}
                   className="flex items-center gap-3 rounded-xl bg-[#263D32] px-3.5 py-2.5 text-[#F8F3E9] transition hover:bg-[#581D2B]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#DFB963]" />
+                  <WhatsAppSign className="h-4 w-4 shrink-0 text-[#25D366]" />
                   <div>
-                    <span className="block text-xs font-semibold">{line.display}</span>
+                    <span className="block text-xs font-semibold">WhatsApp · {line.shortTitle}</span>
                     <span className="block text-[10px] text-[#DFB963]">{line.label}</span>
                   </div>
                 </a>
@@ -68,11 +70,11 @@ export const FloatingConcierge: React.FC = () => {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label="Open KONG POSH WhatsApp ordering numbers"
+        aria-label="Open KONG POSH WhatsApp ordering options"
         className="group flex items-center gap-3 rounded-full border border-[#C99A35]/60 bg-[#263D32] px-4 py-3 text-[#F8F3E9] shadow-[0_14px_34px_rgba(25,20,15,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#DFB963] hover:bg-[#581D2B]"
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C99A35] text-[#29251F] transition-transform duration-300 group-hover:scale-105">
-          {open ? <X className="h-4 w-4" strokeWidth={2} /> : <MessageCircle className="h-4 w-4" strokeWidth={2} />}
+          {open ? <X className="h-4 w-4" strokeWidth={2} /> : <WhatsAppSign className="h-4 w-4" />}
         </span>
         <span className="hidden pr-1 text-left sm:block">
           <span className="block text-[10px] uppercase tracking-[0.22em] text-[#DFB963]">

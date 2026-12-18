@@ -1,13 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Crown, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Crown, Mail, ShoppingBag } from 'lucide-react';
 import type { Product } from '../config/products';
 import { formatPrice, getDiscountInfo } from '../config/products';
 import { useCart } from '../context/CartContext';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
 import { buildProductEmailPayload } from '../utils/email';
 import { buildProductWhatsAppMessage } from '../utils/whatsapp';
+import { WhatsAppSign } from './WhatsAppSign';
 
 interface ProductCardProps {
   product: Product;
@@ -164,7 +165,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
               }
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#263D32] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.15em] text-[#F8F3E9] transition hover:bg-[#581D2B]"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#DFB963]" />
+              <WhatsAppSign className="h-3.5 w-3.5 text-[#25D366]" />
               WhatsApp
             </button>
           </div>

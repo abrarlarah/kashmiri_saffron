@@ -1,9 +1,10 @@
 import React from 'react';
-import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 import { EnquiryForm } from './EnquiryForm';
 import { SectionHeading } from './SectionHeading';
+import { WhatsAppSign } from './WhatsAppSign';
 import type { CartLineItem } from '../utils/whatsapp';
 
 interface ContactConciergeSectionProps {
@@ -78,7 +79,7 @@ export const ContactConciergeSection: React.FC<ContactConciergeSectionProps> = (
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#263D32] px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#F8F3E9] hover:bg-[#C99A35] hover:text-[#29251F]"
                       >
-                        <MessageCircle className="h-3 w-3 text-[#DFB963]" />
+                        <WhatsAppSign className="h-3 w-3 text-[#25D366]" />
                         WhatsApp
                       </a>
                     </div>
@@ -112,7 +113,7 @@ export const ContactConciergeSection: React.FC<ContactConciergeSectionProps> = (
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#263D32] px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#F8F3E9] hover:bg-[#C99A35] hover:text-[#29251F]"
                       >
-                        <MessageCircle className="h-3 w-3 text-[#DFB963]" />
+                        <WhatsAppSign className="h-3 w-3 text-[#25D366]" />
                         WhatsApp
                       </a>
                     </div>

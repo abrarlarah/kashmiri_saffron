@@ -150,7 +150,7 @@ export const BestSellerSpotlight: React.FC = () => {
 
             <DualWhatsAppButtons
               message={whatsappMessage}
-              labelPrefix="Order 5g on WhatsApp"
+              labelPrefix="Order on WhatsApp"
               variant="outline"
             />
           </div>
