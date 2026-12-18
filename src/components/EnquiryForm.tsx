@@ -3,12 +3,14 @@ import {
   AlertCircle,
   CheckCircle2,
   Loader2,
+  Mail,
   Phone,
   Send,
 } from 'lucide-react';
 import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
 import { PRODUCTS } from '../config/products';
 import { GIFT_OCCASIONS } from '../config/gifts';
+import { buildMailtoUrl } from '../utils/email';
 import { DualWhatsAppButtons } from './DualWhatsAppButtons';
 import type { CartLineItem } from '../utils/whatsapp';
 
@@ -35,6 +37,7 @@ interface SubmissionReceipt {
   submittedAt: string;
   product: string;
   quantity: string;
+  emailSent?: boolean;
 }
 
 const PHONE_REGEX = /^[+\d][\d\s()-]{6,19}$/;
@@ -167,6 +170,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         submittedAt: payload.submittedAt || new Date().toISOString(),
         product: form.product,
         quantity: form.quantity.trim(),
+        emailSent: Boolean(payload.emailSent),
       };
       setReceipt(confirmedReceipt);
       onSubmittedSuccess?.(confirmedReceipt.id);
@@ -211,7 +215,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
               Thank you — we have received your enquiry.
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#544D44]">
-              Our Kashmir concierge team will respond promptly on your phone or WhatsApp regarding{' '}
+              {receipt.emailSent
+                ? `Your enquiry has been emailed to ${BUSINESS_CONFIG.email} regarding `
+                : 'Our Kashmir concierge team has recorded your enquiry regarding '}
               <span className="font-medium text-[#29251F]">{receipt.product}</span> ({receipt.quantity}).
             </p>
 
@@ -245,16 +251,28 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                 labelPrefix="WhatsApp"
                 variant="compact"
               />
-              <button
-                type="button"
-                onClick={() => {
-                  setReceipt(null);
-                  setForm((prev) => ({ ...prev, message: '' }));
-                }}
-                className="rounded-full border border-[#581D2B]/30 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#581D2B] transition hover:border-[#581D2B] hover:bg-[#581D2B]/5"
-              >
-                Send Another Enquiry
-              </button>
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={buildMailtoUrl(
+                    `Follow-up on Enquiry ${receipt.id}`,
+                    `Hello ${BUSINESS_CONFIG.brandName},\n\nFollowing up on my enquiry reference ${receipt.id} for ${receipt.product} (${receipt.quantity}).`,
+                  )}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#C99A35]/45 bg-white/80 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#29251F] transition hover:border-[#581D2B] hover:text-[#581D2B]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#A97E24]" />
+                  Email {BUSINESS_CONFIG.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReceipt(null);
+                    setForm((prev) => ({ ...prev, message: '' }));
+                  }}
+                  className="rounded-full border border-[#581D2B]/30 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#581D2B] transition hover:border-[#581D2B] hover:bg-[#581D2B]/5"
+                >
+                  Send Another Enquiry
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -449,6 +467,16 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
                   variant="compact"
                 />
                 <div className="flex flex-wrap gap-2">
+                  <a
+                    href={buildMailtoUrl(
+                      `KONG POSH Enquiry — ${form.product}`,
+                      fallbackWhatsAppMessage,
+                    )}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#581D2B]/35 bg-white px-4 py-1.5 text-xs font-medium text-[#581D2B]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#A97E24]" />
+                    Send via Email ({BUSINESS_CONFIG.email})
+                  </a>
                   {PHONE_LINES.map((line) => (
                     <a
                       key={line.rawDigits}
@@ -466,9 +494,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         </div>
       )}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse sm:items-center sm:justify-between">
         <p className="text-xs text-[#544D44]">
-          Direct concierge response from Kashmir · Zero automated spam
+          Emailed directly to {BUSINESS_CONFIG.email} · Zero automated spam
         </p>
         <button
           type="submit"

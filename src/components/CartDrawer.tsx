@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Minus, Plus, Send, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Mail, Minus, Plus, Send, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { CURRENCY_CONFIG, formatPrice } from '../config/products';
+import { buildCartEmailPayload } from '../utils/email';
 import { buildCartWhatsAppMessage } from '../utils/whatsapp';
 import { DualWhatsAppButtons } from './DualWhatsAppButtons';
 
@@ -21,6 +22,7 @@ export const CartDrawer: React.FC = () => {
   const navigate = useNavigate();
 
   const cartMessage = buildCartWhatsAppMessage(items);
+  const cartEmail = buildCartEmailPayload(items);
 
   const handleProceedAsEnquiry = () => {
     closeCart();
@@ -207,6 +209,14 @@ export const CartDrawer: React.FC = () => {
                     labelPrefix="WhatsApp"
                     layout="stack"
                   />
+
+                  <a
+                    href={cartEmail.href}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C99A35]/45 bg-[#F8F3E9] px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#29251F] transition hover:border-[#581D2B] hover:text-[#581D2B]"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-[#A97E24]" />
+                    Order Selection via Email
+                  </a>
 
                   <button
                     type="button"

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Check,
+  Mail,
   Minus,
   Phone,
   Plus,
@@ -13,6 +14,7 @@ import {
 import { BUSINESS_CONFIG } from '../config/business';
 import { CURRENCY_CONFIG, PRODUCTS, formatPrice, getDiscountInfo, getProductBySlug } from '../config/products';
 import { useCart } from '../context/CartContext';
+import { buildProductEmailPayload } from '../utils/email';
 import { buildProductWhatsAppMessage } from '../utils/whatsapp';
 import { ChinarDivider } from '../components/ChinarOrnament';
 import { DualWhatsAppButtons } from '../components/DualWhatsAppButtons';
@@ -58,6 +60,7 @@ export const ProductDetailPage: React.FC = () => {
 
   const activeImage = product.images[selectedImageIdx] || product.images[0];
   const whatsappMessage = buildProductWhatsAppMessage(product, quantity);
+  const emailOrder = buildProductEmailPayload(product, quantity);
   const subtotal = product.price * quantity;
   const discount = getDiscountInfo(product);
   const originalSubtotal = (discount.originalPrice ?? product.price) * quantity;
@@ -290,6 +293,14 @@ export const ProductDetailPage: React.FC = () => {
                       Website Enquiry
                     </Link>
                   </div>
+
+                  <a
+                    href={emailOrder.href}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#C99A35]/45 bg-[#F8F3E9] px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#29251F] transition hover:border-[#581D2B] hover:text-[#581D2B]"
+                  >
+                    <Mail className="h-4 w-4 text-[#A97E24]" />
+                    Order by Email · {BUSINESS_CONFIG.email}
+                  </a>
 
                   {/* Direct Phone Call Links */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#C99A35]/20 pt-3 text-xs text-[#544D44]">

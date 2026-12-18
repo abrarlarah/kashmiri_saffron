@@ -1,13 +1,14 @@
 import React, { createContext, useContext, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle, X } from 'lucide-react';
-import { PHONE_LINES } from '../config/business';
+import { Mail, MessageCircle, X } from 'lucide-react';
+import { BUSINESS_CONFIG, PHONE_LINES } from '../config/business';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 interface WhatsAppPromptOptions {
   title: string;
   subtitle?: string;
   message: string;
+  emailHref?: string;
 }
 
 interface WhatsAppContextValue {
@@ -109,6 +110,19 @@ export const WhatsAppProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                   </a>
                 ))}
               </div>
+
+              {prompt.emailHref && (
+                <div className="mt-4 border-t border-[#C99A35]/25 pt-4">
+                  <a
+                    href={prompt.emailHref}
+                    onClick={() => setPrompt(null)}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#581D2B]/30 bg-white/75 px-4 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#581D2B] transition hover:bg-[#581D2B] hover:text-[#F8F3E9]"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Order by Email · {BUSINESS_CONFIG.email}
+                  </a>
+                </div>
+              )}
             </motion.div>
           </div>
         )}

@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Send } from 'lucide-react';
+import { Mail, Send } from 'lucide-react';
 import { ChinarDivider } from '../components/ChinarOrnament';
 import { DualWhatsAppButtons } from '../components/DualWhatsAppButtons';
 import { LuxuryGiftShowcase } from '../components/LuxuryGiftShowcase';
 import { PageHero } from '../components/PageHero';
 import { SEOHead } from '../components/SEOHead';
 import { MEDIA_ASSETS } from '../config/media';
+import { buildGiftEmailPayload } from '../utils/email';
 import { buildGiftWhatsAppMessage } from '../utils/whatsapp';
 
 export const GiftCollectionPage: React.FC = () => {
@@ -38,6 +39,7 @@ export const GiftCollectionPage: React.FC = () => {
   ];
 
   const conciergeMessage = buildGiftWhatsAppMessage('Bespoke Bulk & Luxury Gifting');
+  const conciergeEmail = buildGiftEmailPayload('Bespoke Bulk & Luxury Gifting');
 
   return (
     <>
@@ -103,7 +105,7 @@ export const GiftCollectionPage: React.FC = () => {
                 labelPrefix="WhatsApp"
                 variant="gold"
               />
-              <div>
+              <div className="flex flex-wrap justify-center gap-3">
                 <Link
                   to="/contact?product=Bespoke%20Bulk%20%2F%20Wedding%20Order#enquiry-form"
                   className="inline-flex items-center gap-2 rounded-full border border-[#F8F3E9]/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F3E9] transition hover:border-[#DFB963] hover:text-[#DFB963]"
@@ -111,6 +113,13 @@ export const GiftCollectionPage: React.FC = () => {
                   <Send className="h-3.5 w-3.5" />
                   Submit Gifting Enquiry
                 </Link>
+                <a
+                  href={conciergeEmail.href}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DFB963]/45 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#DFB963] transition hover:bg-[#DFB963] hover:text-[#29251F]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Enquire by Email
+                </a>
               </div>
             </div>
           </div>

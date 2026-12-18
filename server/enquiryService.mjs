@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { isEmailTransportConfigured, sendEnquiryEmails } from './emailMailer.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -93,6 +94,18 @@ export async function createEnquiry(payload) {
     throw err;
   }
 
+  const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
+  const emailConfigured = isEmailTransportConfigured();
+
+  // On Vercel serverless, require at least SMTP email or webhook so enquiries are never silently dropped
+  if (process.env.VERCEL && !emailConfigured && !webhookUrl) {
+    const err = new Error(
+      'Email notifications are not yet configured on the server (SMTP_PASS missing). Please use WhatsApp or email kongposhwork@gmail.com directly below.',
+    );
+    err.statusCode = 503;
+    throw err;
+  }
+
   await ensureStore();
   const existing = await readEnquiries();
 
@@ -110,8 +123,13 @@ export async function createEnquiry(payload) {
   existing.unshift(record);
   await fs.writeFile(DATA_FILE, JSON.stringify(existing, null, 2) + '\n', 'utf8');
 
+  let emailSent = false;
+  if (emailConfigured) {
+    const emailResult = await sendEnquiryEmails(record);
+    emailSent = Boolean(emailResult?.sent);
+  }
+
   // Optional forwarding to external webhook (e.g. CRM / Slack / Formspree / custom backend)
-  const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhookUrl) {
     const forwardRes = await fetch(webhookUrl, {
       method: 'POST',
@@ -123,7 +141,7 @@ export async function createEnquiry(payload) {
     }
   }
 
-  return record;
+  return { ...record, emailSent };
 }
 
 export async function findEnquiryById(id) {

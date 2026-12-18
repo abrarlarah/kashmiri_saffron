@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Gift, Send } from 'lucide-react';
+import { ArrowRight, Gift, Mail, Send } from 'lucide-react';
 import { GIFT_OCCASIONS } from '../config/gifts';
 import { MEDIA_ASSETS } from '../config/media';
 import { PRODUCTS, formatPrice, getDiscountInfo } from '../config/products';
+import { buildGiftEmailPayload } from '../utils/email';
 import { buildGiftWhatsAppMessage } from '../utils/whatsapp';
 import { MughalCornerFiligree } from './ChinarOrnament';
 import { DualWhatsAppButtons } from './DualWhatsAppButtons';
@@ -18,6 +19,7 @@ export const LuxuryGiftShowcase: React.FC<{ expanded?: boolean }> = ({ expanded 
   const giftDiscount = giftProduct ? getDiscountInfo(giftProduct) : null;
 
   const giftMessage = buildGiftWhatsAppMessage(activeOccasion.title);
+  const giftEmail = buildGiftEmailPayload(activeOccasion.title);
 
   return (
     <section
@@ -164,13 +166,22 @@ export const LuxuryGiftShowcase: React.FC<{ expanded?: boolean }> = ({ expanded 
                   labelPrefix="WhatsApp"
                   variant="gold"
                 />
-                <Link
-                  to={`/contact?product=${encodeURIComponent(`Gift Collection — ${activeOccasion.title}`)}#enquiry-form`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F8F3E9]/35 px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-[#F8F3E9] transition hover:border-[#DFB963] hover:text-[#DFB963]"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  Request Bulk / Gift Quote
-                </Link>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Link
+                    to={`/contact?product=${encodeURIComponent(`Gift Collection — ${activeOccasion.title}`)}#enquiry-form`}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#F8F3E9]/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F8F3E9] transition hover:border-[#DFB963] hover:text-[#DFB963]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    Request Gift Quote
+                  </Link>
+                  <a
+                    href={giftEmail.href}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#DFB963]/45 px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#DFB963] transition hover:bg-[#DFB963] hover:text-[#29251F]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Enquire by Email
+                  </a>
+                </div>
               </div>
             </div>
           </div>

@@ -35,8 +35,11 @@ export default async function handler(req, res) {
       ok: true,
       id: record.id,
       status: record.status,
+      emailSent: Boolean(record.emailSent),
       submittedAt: record.submittedAt,
-      message: 'Your enquiry has been received by KONG POSH.',
+      message: record.emailSent
+        ? 'Your enquiry has been emailed to KONG POSH.'
+        : 'Your enquiry has been received by KONG POSH.',
     });
   } catch (error) {
     const status =

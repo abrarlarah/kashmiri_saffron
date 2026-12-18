@@ -36,7 +36,7 @@ export const BUSINESS_CONFIG = {
    * Editable business email & social profiles.
    * Update these values directly before launching to production.
    */
-  email: 'concierge@kongposhkashmir.com',
+  email: 'kongposhwork@gmail.com',
   hours: 'Monday – Saturday · 10:00 AM – 7:00 PM IST',
   social: {
     instagram: {

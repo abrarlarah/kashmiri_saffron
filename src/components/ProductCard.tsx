@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
 import type { Product } from '../config/products';
 import { formatPrice, getDiscountInfo } from '../config/products';
 import { useCart } from '../context/CartContext';
 import { useWhatsAppModal } from '../context/WhatsAppContext';
+import { buildProductEmailPayload } from '../utils/email';
 import { buildProductWhatsAppMessage } from '../utils/whatsapp';
 
 interface ProductCardProps {
@@ -17,6 +18,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
   const { addItem } = useCart();
   const { openWhatsAppModal } = useWhatsAppModal();
   const productMessage = buildProductWhatsAppMessage(product, 1);
+  const productEmail = buildProductEmailPayload(product, 1);
   const primaryImage = product.images[0];
   const discount = getDiscountInfo(product);
 
@@ -99,15 +101,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
                 )}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => addItem(product, 1)}
-              aria-label={`Add ${product.name} to selection`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#29251F]/15 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#29251F] transition hover:border-[#581D2B] hover:bg-[#581D2B] hover:text-[#F8F3E9]"
-            >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              Add
-            </button>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={productEmail.href}
+                aria-label={`Order ${product.name} via email`}
+                title={`Order ${product.shortName} via email`}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#29251F]/15 text-[#581D2B] transition hover:border-[#581D2B] hover:bg-[#581D2B] hover:text-[#F8F3E9]"
+              >
+                <Mail className="h-3.5 w-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={() => addItem(product, 1)}
+                aria-label={`Add ${product.name} to selection`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#29251F]/15 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#29251F] transition hover:border-[#581D2B] hover:bg-[#581D2B] hover:text-[#F8F3E9]"
+              >
+                <ShoppingBag className="h-3.5 w-3.5" />
+                Add
+              </button>
+            </div>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -123,8 +135,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
               onClick={() =>
                 openWhatsAppModal({
                   title: `Order ${product.shortName}`,
-                  subtitle: `${formatPrice(product.price)} · Choose either WhatsApp number`,
+                  subtitle: `${formatPrice(product.price)} · Choose WhatsApp or Email`,
                   message: productMessage,
+                  emailHref: productEmail.href,
                 })
               }
               className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#263D32] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.15em] text-[#F8F3E9] transition hover:bg-[#581D2B]"

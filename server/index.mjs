@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createEnquiry, findEnquiryById } from './enquiryService.mjs';
+import { isEmailTransportConfigured } from './emailMailer.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,6 +16,7 @@ export function createEnquiryRouter() {
     res.json({
       ok: true,
       service: 'kong-posh-enquiry-api',
+      emailConfigured: isEmailTransportConfigured(),
       timestamp: new Date().toISOString(),
     });
   });
@@ -26,8 +28,11 @@ export function createEnquiryRouter() {
         ok: true,
         id: record.id,
         status: record.status,
+        emailSent: Boolean(record.emailSent),
         submittedAt: record.submittedAt,
-        message: 'Your enquiry has been received by KONG POSH.',
+        message: record.emailSent
+          ? 'Your enquiry has been emailed to KONG POSH.'
+          : 'Your enquiry has been received by KONG POSH.',
       });
     } catch (error) {
       const status = error && typeof error === 'object' && 'statusCode' in error ? error.statusCode : 500;

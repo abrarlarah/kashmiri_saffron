@@ -28,4 +28,8 @@ npm start
 
 1. Import this repository in Vercel (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
 2. `vercel.json` handles SPA client routing while keeping `/api/*` routed to `api/health.js`, `api/enquiries.js`, and `api/enquiries/[id].js`.
-3. **(Recommended for Production Enquiries)**: Set `ENQUIRY_WEBHOOK_URL` in Vercel Environment Variables to forward every validated website enquiry to your CRM, Zapier/Make webhook, Slack, or Formspree endpoint, or set `VITE_ENQUIRY_ENDPOINT` to post directly to an external enquiry endpoint.
+3. **Gmail SMTP Email Delivery**: Add these environment variables in **Vercel → Settings → Environment Variables**:
+   - `SMTP_USER`: `kongposhwork@gmail.com`
+   - `SMTP_PASS`: Your 16-character Google App Password
+   - `ENQUIRY_TO_EMAIL`: `kongposhwork@gmail.com` (optional, defaults to `SMTP_USER`)
+   When configured, every submitted order enquiry sends an HTML notification to `kongposhwork@gmail.com` and a confirmation email to the customer (when provided).
