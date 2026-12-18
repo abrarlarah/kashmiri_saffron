@@ -25,6 +25,7 @@ export interface Product {
   availability: 'in_stock' | 'made_to_order' | 'out_of_stock';
   availabilityLabel: string;
   featured: boolean;
+  bestSeller?: boolean;
   description: string;
   storyNote: string;
   images: ProductImage[];
@@ -171,6 +172,7 @@ export const PRODUCTS: Product[] = [
     availability: 'in_stock',
     availabilityLabel: 'Best Seller',
     featured: true,
+    bestSeller: true,
     description:
       'Presented in a tall architectural faceted crystal decanter crowned with a sculpted antique gold stopper and burgundy wax seal crest—reserved for culinary connoisseurs and cherished family pantries.',
     storyNote:

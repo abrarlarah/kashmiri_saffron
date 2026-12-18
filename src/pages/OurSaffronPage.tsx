@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Sparkles } from 'lucide-react';
+import { Crown, Phone, Sparkles } from 'lucide-react';
+import { BestSellerSpotlight } from '../components/BestSellerSpotlight';
 import { DualWhatsAppButtons } from '../components/DualWhatsAppButtons';
 import { PageHero } from '../components/PageHero';
 import { ProductCard } from '../components/ProductCard';
@@ -69,6 +70,9 @@ export const OurSaffronPage: React.FC = () => {
             </p>
           </div>
 
+          {/* Best Seller Spotlight */}
+          {activeCategory !== 'Gift Collection' && <BestSellerSpotlight />}
+
           {/* Product Grid */}
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {filteredProducts.map((product, index) => (
@@ -110,17 +114,39 @@ export const OurSaffronPage: React.FC = () => {
                 <tbody className="divide-y divide-[#C99A35]/20">
                   {PRODUCTS.map((item) => {
                     const discount = getDiscountInfo(item);
+                    const isBest = Boolean(item.bestSeller);
                     return (
-                    <tr key={item.id} className="hover:bg-[#F8F3E9]/70">
+                    <tr
+                      key={item.id}
+                      className={
+                        isBest
+                          ? 'bg-[#581D2B]/[0.06] hover:bg-[#581D2B]/[0.09]'
+                          : 'hover:bg-[#F8F3E9]/70'
+                      }
+                    >
                       <td className="px-6 py-4 font-[var(--font-serif)] text-lg text-[#29251F]">
-                        <Link to={`/saffron/${item.slug}`} className="hover:text-[#581D2B]">
-                          {item.name}
-                        </Link>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <Link to={`/saffron/${item.slug}`} className="font-medium hover:text-[#581D2B]">
+                            {item.name}
+                          </Link>
+                          {isBest && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#581D2B] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#DFB963]">
+                              <Crown className="h-3 w-3" />
+                              Best Seller
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="px-6 py-4 font-mono text-xs text-[#544D44]">{item.sku}</td>
                       <td className="px-6 py-4 text-[#544D44]">{item.weight}</td>
                       <td className="px-6 py-4">
-                        <span className="rounded-full bg-[#263D32]/10 px-3 py-1 text-xs font-medium text-[#263D32]">
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-medium ${
+                            isBest
+                              ? 'bg-[#C99A35]/25 text-[#581D2B]'
+                              : 'bg-[#263D32]/10 text-[#263D32]'
+                          }`}
+                        >
                           {item.availabilityLabel}
                         </span>
                       </td>

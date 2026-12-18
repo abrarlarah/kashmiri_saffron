@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Crown, Mail, MessageCircle, ShoppingBag } from 'lucide-react';
 import type { Product } from '../config/products';
 import { formatPrice, getDiscountInfo } from '../config/products';
 import { useCart } from '../context/CartContext';
@@ -21,6 +21,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
   const productEmail = buildProductEmailPayload(product, 1);
   const primaryImage = product.images[0];
   const discount = getDiscountInfo(product);
+  const isBestSeller = Boolean(product.bestSeller);
 
   return (
     <motion.article
@@ -28,8 +29,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-[#C99A35]/25 bg-[#F8F3E9] shadow-[0_10px_30px_rgba(41,37,31,0.05)] transition-all duration-500 hover:border-[#C99A35]/60 hover:shadow-[0_18px_45px_rgba(88,29,43,0.1)]"
+      className={`group flex flex-col overflow-hidden rounded-2xl transition-all duration-500 ${
+        isBestSeller
+          ? 'border-2 border-[#C99A35] bg-[#F8F3E9] ring-1 ring-[#C99A35]/40 shadow-[0_18px_50px_rgba(88,29,43,0.16)] lg:-translate-y-2'
+          : 'border border-[#C99A35]/25 bg-[#F8F3E9] shadow-[0_10px_30px_rgba(41,37,31,0.05)] hover:border-[#C99A35]/60 hover:shadow-[0_18px_45px_rgba(88,29,43,0.1)]'
+      }`}
     >
+      {isBestSeller && (
+        <div className="flex items-center justify-center gap-1.5 bg-[#581D2B] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DFB963]">
+          <Crown className="h-3 w-3" />
+          House Best Seller · Most Preferred
+        </div>
+      )}
       {/* Product Photography */}
       <Link
         to={`/saffron/${product.slug}`}
@@ -49,7 +60,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
           <span className="rounded-full border border-[#C99A35]/40 bg-[#F8F3E9]/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#29251F] backdrop-blur-sm">
             {product.weight}
           </span>
-          <span className="rounded-full bg-[#263D32]/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#F8F3E9] backdrop-blur-sm">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] backdrop-blur-sm ${
+              isBestSeller
+                ? 'border border-[#DFB963]/70 bg-[#581D2B]/95 text-[#DFB963]'
+                : 'bg-[#263D32]/90 text-[#F8F3E9]'
+            }`}
+          >
+            {isBestSeller && <Crown className="h-3 w-3" />}
             {product.availabilityLabel}
           </span>
         </div>
@@ -125,7 +143,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <Link
               to={`/saffron/${product.slug}`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#581D2B]/30 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.15em] text-[#581D2B] transition hover:border-[#581D2B] hover:bg-[#581D2B]/5"
+              className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.15em] transition ${
+                isBestSeller
+                  ? 'bg-[#581D2B] text-[#F8F3E9] hover:bg-[#3E121D]'
+                  : 'border border-[#581D2B]/30 text-[#581D2B] hover:border-[#581D2B] hover:bg-[#581D2B]/5'
+              }`}
             >
               View Product
               <ArrowUpRight className="h-3.5 w-3.5" />

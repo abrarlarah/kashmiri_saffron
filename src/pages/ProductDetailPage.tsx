@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Check,
+  Crown,
   Mail,
   Minus,
   Phone,
@@ -141,6 +142,12 @@ export const ProductDetailPage: React.FC = () => {
             {/* Product Details & Ordering Panel */}
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center gap-3">
+                {product.bestSeller && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C99A35] bg-[#581D2B] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DFB963]">
+                    <Crown className="h-3.5 w-3.5" />
+                    House Best Seller
+                  </span>
+                )}
                 <span className="rounded-full bg-[#263D32] px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#F8F3E9]">
                   {product.availabilityLabel}
                 </span>

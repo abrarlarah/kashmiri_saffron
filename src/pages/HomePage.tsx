@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 import { MEDIA_ASSETS } from '../config/media';
 import { CURRENCY_CONFIG, PRODUCTS } from '../config/products';
+import { BestSellerSpotlight } from '../components/BestSellerSpotlight';
 import { ChinarDivider, MughalCornerFiligree } from '../components/ChinarOrnament';
 import { ContactConciergeSection } from '../components/ContactConciergeSection';
 import { FourStageJourney } from '../components/FourStageJourney';
@@ -239,7 +240,9 @@ export const HomePage: React.FC = () => {
             subtitle="Pure Kashmiri saffron threads weighed with care and sealed in crystal glass apothecary jars and burgundy presentation boxes."
           />
 
-          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          <BestSellerSpotlight />
+
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {PRODUCTS.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
