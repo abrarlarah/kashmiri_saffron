@@ -19,7 +19,7 @@ export const GIFT_OCCASIONS: GiftOccasion[] = [
       'Tailored ivory suede insert & satin ribbon tie',
       'Custom occasion note card included upon enquiry',
     ],
-    recommendedWeight: '1g · 2g · Custom Box Sets',
+    recommendedWeight: '1 Gram · 2 Grams · Custom Box Sets',
   },
   {
     id: 'festivals',
@@ -32,7 +32,7 @@ export const GIFT_OCCASIONS: GiftOccasion[] = [
       'Crystal jar of long-strand Kashmiri saffron',
       'Paired with miniature brass saffron spoon',
     ],
-    recommendedWeight: '2g · 5g Reserve Editions',
+    recommendedWeight: '2 Grams · 5 Grams Reserve Editions',
   },
   {
     id: 'corporate',
@@ -58,6 +58,6 @@ export const GIFT_OCCASIONS: GiftOccasion[] = [
       'Airtight clear glass jar preserving full aroma',
       'Direct WhatsApp & concierge assistance for gifting notes',
     ],
-    recommendedWeight: '2g Luxury Gift Box',
+    recommendedWeight: '2 Grams Luxury Gift Box',
   },
 ];

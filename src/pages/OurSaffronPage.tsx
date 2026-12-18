@@ -28,7 +28,7 @@ export const OurSaffronPage: React.FC = () => {
     <>
       <SEOHead
         title="Our Saffron Collection — KONG POSH | Pure Kashmiri Saffron"
-        description="Shop pure Kashmiri saffron in 1g, 2g, and 5g crystal apothecary jars or our burgundy and gold Luxury Gift Box. Order directly on WhatsApp or via enquiry."
+        description="Shop pure Kashmiri saffron in 1 Gram, 2 Grams, and 5 Grams crystal apothecary jars or our burgundy and gold Luxury Gift Box. Order directly on WhatsApp or via enquiry."
       />
 
       <PageHero

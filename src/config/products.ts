@@ -64,7 +64,7 @@ export const PRODUCTS: Product[] = [
     slug: 'premium-kashmiri-saffron-1g',
     sku: 'KP-SAF-01G',
     name: 'Premium Kashmiri Saffron — 1 Gram',
-    shortName: 'Kashmiri Saffron · 1g',
+    shortName: 'Kashmiri Saffron · 1 Gram',
     subtitle: 'First-Tasting Apothecary Vessel · Pure Crimson Stigmas',
     category: 'Pure Saffron',
     weight: '1 Gram',
@@ -82,7 +82,7 @@ export const PRODUCTS: Product[] = [
       {
         src: MEDIA_ASSETS.product1g,
         alt: 'KONG POSH Premium Kashmiri Saffron 1 Gram glass apothecary jar beside a purple crocus bloom',
-        caption: '1g Faceted Crystal Jar with Brushed Gold Seal',
+        caption: '1 Gram Faceted Crystal Jar with Brushed Gold Seal',
       },
       {
         src: MEDIA_ASSETS.saffronMacro,
@@ -113,7 +113,7 @@ export const PRODUCTS: Product[] = [
     slug: 'premium-kashmiri-saffron-2g',
     sku: 'KP-SAF-02G',
     name: 'Premium Kashmiri Saffron — 2 Grams',
-    shortName: 'Kashmiri Saffron · 2g',
+    shortName: 'Kashmiri Saffron · 2 Grams',
     subtitle: 'Signature Silk-Ribbon Vessel · Culinary & Hospitality Reserve',
     category: 'Pure Saffron',
     weight: '2 Grams',
@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
       {
         src: MEDIA_ASSETS.product2g,
         alt: 'KONG POSH Premium Kashmiri Saffron 2 Grams glass jar with burgundy ribbon and antique brass tweezer',
-        caption: '2g Signature Crystal Vessel',
+        caption: '2 Grams Signature Crystal Vessel',
       },
       {
         src: MEDIA_ASSETS.saffronMacro,
@@ -162,7 +162,7 @@ export const PRODUCTS: Product[] = [
     slug: 'premium-kashmiri-saffron-5g',
     sku: 'KP-SAF-05G',
     name: 'Premium Kashmiri Saffron — 5 Grams',
-    shortName: 'Kashmiri Saffron · 5g',
+    shortName: 'Kashmiri Saffron · 5 Grams',
     subtitle: 'Family & Connoisseur Reserve · Pure Crimson Stigmas',
     category: 'Pure Saffron',
     weight: '5 Grams',
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
       {
         src: MEDIA_ASSETS.product2g,
         alt: 'KONG POSH Premium Kashmiri Saffron 5 Grams clear glass jar with brushed antique gold cap',
-        caption: '5g Clear Glass Reserve Jar',
+        caption: '5 Grams Clear Glass Reserve Jar',
       },
       {
         src: MEDIA_ASSETS.saffronMacro,
@@ -223,7 +223,7 @@ export const PRODUCTS: Product[] = [
     availabilityLabel: 'Gift Ready',
     featured: true,
     description:
-      'Our signature gifting creation: a structured rigid keepsake box in royal burgundy linen stamped with antique gold foil Chinar motifs, opening onto a tailored ivory suede insert housing a 2g crystal saffron jar and miniature brass dosing spoon.',
+      'Our signature gifting creation: a structured rigid keepsake box in royal burgundy linen stamped with antique gold foil Chinar motifs, opening onto a tailored ivory suede insert housing a 2 Grams crystal saffron jar and miniature brass dosing spoon.',
     storyNote:
       'Thoughtfully composed for weddings, festivals, executive appreciation, and unforgettable personal milestones.',
     images: [
@@ -245,7 +245,7 @@ export const PRODUCTS: Product[] = [
     ],
     details: {
       origin: 'Curated & Packed in Kashmir, Jammu & Kashmir',
-      vessel: 'Burgundy rigid keepsake box, ivory suede tray, 2g crystal jar & brass spoon',
+      vessel: 'Burgundy rigid keepsake box, ivory suede tray, 2 Grams crystal jar & brass spoon',
       aromaAndInfusion: 'Aromatic crimson threads accompanied by satin burgundy ribbon & care card',
       storage: 'Keep gift box closed in cool dry surroundings until presentation',
     },

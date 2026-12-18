@@ -126,10 +126,10 @@ export const BestSellerSpotlight: React.FC = () => {
             <div className="grid gap-3 sm:grid-cols-3">
               <Link
                 to={`/saffron/${bestSeller.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C99A35] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#29251F] transition hover:bg-[#DFB963]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C99A35] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#29251F] transition hover:bg-[#DFB963]"
               >
-                Inspect 5g Reserve
-                <ArrowRight className="h-4 w-4" />
+                Inspect {bestSeller.weight}
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
               <button
                 type="button"
