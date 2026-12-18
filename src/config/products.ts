@@ -169,7 +169,7 @@ export const PRODUCTS: Product[] = [
     price: 2199,
     originalPrice: 3199,
     availability: 'in_stock',
-    availabilityLabel: 'Limited Reserve',
+    availabilityLabel: 'Best Seller',
     featured: true,
     description:
       'Presented in a tall architectural faceted crystal decanter crowned with a sculpted antique gold stopper and burgundy wax seal crest—reserved for culinary connoisseurs and cherished family pantries.',
